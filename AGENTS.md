@@ -1,6 +1,6 @@
 # Selah Sky
 
-Renamed from Verselight (2026-11-23). Keep the internal `verselight-*` storage keys, cookie names and backup format: renaming them would wipe visitors' data. The repo keeps the old name. Production moved to https://selah-sky.vercel.app (2026-11-23); the old URL redirects there, and since browser storage is per origin, earlier visitors move their data with Export and Import.
+Renamed from Verselight (2026-11-23). Keep the internal `verselight-*` storage keys, cookie names and backup format: renaming them would wipe visitors' data. The GitHub repo was renamed to `brentjoel/SelahSky` (2026-12-07); the local folder keeps the old name. Production moved to https://selah-sky.vercel.app (2026-11-23); the old URL redirects there, and since browser storage is per origin, earlier visitors move their data with Export and Import.
 
 Emotion-based Scripture, reflection, and prayer. Stack: Next.js App Router, strict TypeScript, Tailwind CSS, shadcn/ui, npm, Vercel. Production: https://selah-sky.vercel.app. Everyone uses the app as a guest. Personal data stays in the visitor's browser with JSON Export and Import backups. No server persistence for personal data.
 

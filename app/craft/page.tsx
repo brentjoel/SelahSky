@@ -76,7 +76,7 @@ export default function CraftPage() {
       <section aria-labelledby="gates">
         <h2 id="gates">What keeps it honest</h2>
         <p>Every pull request runs typecheck, lint, unit tests, a production build, Playwright flows on phone and desktop, visual regression screenshots and the Lighthouse gate. Nothing merges on red.</p>
-        <p>The code is on <a href="https://github.com/brentjoel/Verse">GitHub</a>. See also <Link href="/about">About and privacy</Link>.</p>
+        <p>The code is on <a href="https://github.com/brentjoel/SelahSky">GitHub</a>. See also <Link href="/about">About and privacy</Link>.</p>
       </section>
     </div>
   </SiteShell>;

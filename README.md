@@ -2,7 +2,7 @@
 
 Emotion-based Scripture, reflection, and prayer for the feeling you bring today.
 
-[![Checks](https://github.com/brentjoel/Verse/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/brentjoel/Verse/actions/workflows/ci.yml) ![Lighthouse 90+ in CI](https://img.shields.io/badge/Lighthouse-90%2B%20in%20CI-brightgreen) ![Local-first, no tracking](https://img.shields.io/badge/privacy-local--first%2C%20no%20tracking-8b5cf6)
+[![Checks](https://github.com/brentjoel/SelahSky/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/brentjoel/SelahSky/actions/workflows/ci.yml) ![Lighthouse 90+ in CI](https://img.shields.io/badge/Lighthouse-90%2B%20in%20CI-brightgreen) ![Local-first, no tracking](https://img.shields.io/badge/privacy-local--first%2C%20no%20tracking-8b5cf6)
 
 ![Turning the constellation wheel to a verse](docs/media/demo.gif)
 
