@@ -46,4 +46,4 @@ I would measure on real mid-range phones sooner. Everything above was checked in
 
 - Live app: https://selah-sky.vercel.app
 - Case study: /craft in the app
-- Code: https://github.com/brentjoel/Verse
+- Code: https://github.com/brentjoel/SelahSky

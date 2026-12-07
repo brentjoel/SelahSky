@@ -229,3 +229,6 @@ Impeccable audit 19/20: the phone toast floats over the header instead of the ba
 
 ### Wheel gather fixes and v1.0 (2026-11-23)
 On choosing, the center name and ring labels fade so the gathered light stands alone, and going back restores the wheel. README media re-recorded as Selah Sky; Actions on checkout and setup-node v7. Tagged v1.0.0.
+
+### Repo rename and audit (2026-12-07)
+GitHub repo renamed to `brentjoel/SelahSky`; links updated. Full audit: 0 npm vulnerabilities, headers intact, prose capped at 52ch on About, Craft, Accessibility, Licenses and My Verses. Stale worktrees and 72 merged local branches removed.

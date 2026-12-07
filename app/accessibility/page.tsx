@@ -40,7 +40,7 @@ export default function AccessibilityPage() {
           <li>The wheel is a visual canvas; the List view is the accessible equivalent.</li>
           <li>Bedtime keeps Night&apos;s emotion colors, which are not warm-shifted.</li>
         </ul>
-        <p>If something blocks you, please open an issue on <a href="https://github.com/brentjoel/Verse/issues">GitHub</a>. See also <Link href="/about">About and privacy</Link>.</p>
+        <p>If something blocks you, please open an issue on <a href="https://github.com/brentjoel/SelahSky/issues">GitHub</a>. See also <Link href="/about">About and privacy</Link>.</p>
       </section>
     </div>
   </SiteShell>;
