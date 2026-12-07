@@ -246,7 +246,7 @@
 .license-copy { display: grid; gap: var(--space-3); }
 .license-copy > h1 { margin: var(--space-4) 0 var(--space-2); font-size: var(--text-display-2); letter-spacing: -0.04em; line-height: 1.05; }
 .license-copy h2 { margin-top: var(--space-6); font-size: var(--text-title-2); letter-spacing: -0.02em; }
-.license-copy p, .license-copy li, .license-copy dd { font-size: var(--text-body); font-weight: var(--weight-regular); line-height: 1.65; color: var(--ink-2); max-width: 52ch; }
+.license-copy p, .license-copy li, .license-copy dd { font-size: var(--text-body); font-weight: var(--weight-regular); line-height: 1.65; color: var(--ink-2); max-width: 52ch; text-wrap: pretty; }
 .license-copy a { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 .translation-credits { color: var(--ink-3); }
 
