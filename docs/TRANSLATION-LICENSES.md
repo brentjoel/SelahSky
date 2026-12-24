@@ -10,7 +10,7 @@ Tyndale's [NLT API](https://api.nlt.to/) ends on January 1, 2027, so NLT was rem
 
 - [WEB](https://ebible.org/engwebp/copyright.htm): public domain; the trademark identifies unchanged text. Cards preserve wording and credit WEB, eBible.org and public domain.
 - [ASV 1901](https://ebible.org/asv/copyright.htm): public domain.
-- [BSB](https://berean.bible/licensing.htm): dedicated to the public domain on April 30, 2023. The default for reading.
+- [BSB](https://berean.bible/licensing.htm): dedicated to the public domain on April 30, 2023. The default for reading. Psalm titles, which the BSB source runs into verse 1, are left out as in the other three files (`scripts/psalm-titles.mjs`); the verse words are unchanged.
 - [KJV](https://ebible.org/eng-kjv/copyright.htm): UK letters-patent restrictions; disclosed at `/licenses`, never claimed as worldwide public domain.
 - KJV, WEB and ASV came from bible-api.com; BSB from BereanBible.com. They live in `data/verses/`. `npm run fetch:verses` is only for deliberate updates.
 
