@@ -8,6 +8,6 @@ export function TranslationCredits() {
     <li><strong>World English Bible (WEB).</strong> Text from <a href="https://bible-api.com/">bible-api.com</a>. <a href="https://ebible.org/engwebp/copyright.htm">Public domain</a>. World English Bible is a trademark of eBible.org.</li>
     <li><strong>American Standard Version (ASV, 1901).</strong> Text from <a href="https://bible-api.com/">bible-api.com</a>. <a href="https://ebible.org/asv/copyright.htm">Public domain</a>.</li>
     </ul>
-    <p id="nlt">The New Living Translation (NLT) is no longer offered, because its publisher is closing the service that supplied it on January 1, 2027. Verses you saved in NLT are still in My Verses and now open in BSB.</p>
+    <p id="nlt">The New Living Translation (NLT) is no longer offered, because the publisher service that supplied it ends on January 1, 2027. Verses you saved in NLT are still in My Verses and now open in BSB.</p>
   </>;
 }

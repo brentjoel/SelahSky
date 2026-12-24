@@ -67,7 +67,7 @@ export default function CraftPage() {
         <h2 id="choices">Decisions worth naming</h2>
         <ul>
           <li><strong>Guest only.</strong> No accounts means no server copy of anyone&apos;s heart. Backups are a JSON file you keep.</li>
-          <li><strong>Public-domain Scripture only.</strong> The default used to be NLT through its publisher&apos;s API. When that API closed, BSB took over from local files, and saved verses and old backups carried across.</li>
+          <li><strong>Public-domain Scripture only.</strong> The default used to be NLT through its publisher&apos;s API. That API ends on January 1, 2027, so BSB took over from local files, and saved verses and old backups carried across.</li>
           <li><strong>One draw call.</strong> The wheel is a single points mesh with a custom shader. A two-second fps probe steps the quality down, and List view is always there.</li>
           <li><strong>Quiet by default.</strong> Reduced motion shows the list, no analytics or tracking, and focus, contrast and touch targets are tested.</li>
         </ul>

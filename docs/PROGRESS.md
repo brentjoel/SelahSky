@@ -4,7 +4,7 @@ Name: Selah Sky (formerly Verselight; internal keys keep `verselight-*`). Live: 
 
 ## Now
 
-- v1.0 is complete (2026-11-23): Steps 1 to 9, Phases A to E and both UI passes are merged and live. Nothing is queued; open items below are the owner's.
+- v1.0 is complete (2026-11-23): Steps 1 to 9, Phases A to E and both UI passes are merged and live. NLT was replaced by BSB on 2026-12-24. Features are frozen; open items below are the owner's.
 
 ## Roadmap (complete; owner decision 2026-11-21)
 
@@ -47,9 +47,8 @@ Name: Selah Sky (formerly Verselight; internal keys keep `verselight-*`). Live: 
 ## Active decisions
 
 - Everyone is a guest; personal data stays in the browser. The translation cookie is the only documented exception. Strictly noncommercial.
-- NLT default via the server-only provider; WEB is the labeled fallback; NIV disabled pending licensed access.
+- BSB default (2026-12-24, NLT API ends January 1, 2027), with KJV, WEB and ASV; all local public-domain files. NIV disabled pending licensed access.
 - Daily verse, share cards, tests, screenshots, README media and Lighthouse use WEB only.
-- NLT quota guards are per instance; the owner rejected a shared store (2026-10-15).
 - Monitoring logs only fixed warning codes.
 - Storage is on schema 2 (Phase D). Later Phase D fields are optional additions to version 2, so no further bump.
 - Constellation is the visual world (2026-11-20): violet is the only action color, emotion hues live only in particles, Apple fonts come from the system stack.
@@ -232,3 +231,7 @@ On choosing, the center name and ring labels fade so the gathered light stands a
 
 ### Repo rename and audit (2026-12-07)
 GitHub repo renamed to `brentjoel/SelahSky`; links updated. Full audit: 0 npm vulnerabilities, headers intact, prose capped at 52ch on About, Craft, Accessibility, Licenses and My Verses. Stale worktrees and 72 merged local branches removed.
+
+### BSB replaces NLT (2026-12-24)
+Tyndale's NLT API ends January 1, 2027, so BSB is the default and the provider, quota guard, `NLT_API_KEY` and `parse5` are gone.
+Old `nlt` cookies, Compare links, saves and backups open as BSB (`retireNlt`, schema stays 2); a verse saved in both merges into one and keeps its collections.

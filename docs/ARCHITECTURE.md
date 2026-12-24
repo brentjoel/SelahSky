@@ -9,9 +9,7 @@ Browser -> Home (constellation wheel or server-rendered List) -> feeling page ->
 Results / Compare -> Server Components (read the translation cookie)
   -> data/emotions.json + data/prompts.json (curated references and prompts)
   -> lib/verse-passage.ts (server-only dispatcher)
-       -> KJV / WEB / ASV / BSB: data/verses/*.json
-       -> NLT: official Tyndale API with NLT_API_KEY
-            -> any failure or quota: local WEB with a visible fallback note
+       -> BSB / KJV / WEB / ASV: data/verses/*.json
 Browser -> lib/storage.ts -> localStorage "verselight-data" (schema 2: saves, collections, journal, streaks, badges, anchor, letters, path, marks, prayers, lock)
 Browser <-> local JSON Export / Import (never uploaded)
 ```
@@ -27,13 +25,13 @@ No personal record reaches the server. The translation cookie is the one documen
 | `app/compare/`, `app/my-verses/`, `app/journal/`, `app/year/`, `app/path/`, `app/not-sure/`, `app/breathe/`, `app/offline/`, `app/about/`, `app/craft/`, `app/accessibility/`, `app/licenses/`, `app/share/` | Compare, notebooks, recap, seven-day path, feeling finder, breathing guide, offline reader, credits, case study, WEB share-card route |
 | `components/` | Client and server UI; `ui/` is shadcn |
 | `lib/` | Pure logic and services (see below) |
-| `data/` | Emotions, prompts, public-domain verses, translation notices |
+| `data/` | Emotions, prompts, public-domain verses |
 | `scripts/` | `test-*.mjs` unit tests, data validator, verse fetcher, brand-asset generator |
 | `e2e/` | Playwright flows, fixes, visual (`@visual`) and README capture (`@capture`) |
 | `proxy.ts` | Rejects unknown emotion/feeling pairs before streaming so they return HTTP 404 |
 | `instrumentation.ts` | `onRequestError` emits only the fixed `server_error` code |
 
-Key `lib/` modules: `feeling-finder.ts` and `feeling-words.ts` (the on-device finder), `journal-lock.ts`, `year-recap.ts`, `rotation.ts`, `gentle-path.ts`, `night-sky.ts` (pure month-to-stars-and-links builder for the Journal sky), `constellation.ts` (hues, tiers, `buildConstellation`, `leanWeights`), `wheel.ts`, `dawn.ts` (one-use dawn and undo intents), `theme.ts` (pre-paint script, text size, `data-js`), `root-preferences.ts`, `translation-client.ts`, `translations.ts`, `translation-preference.ts`, `verse-passage.ts`, `bible-api.ts` (NLT fetch and parse), `nlt-quota.ts`, `storage*.ts`, `browser-storage.ts`, `streaks.ts`, `badges.ts`, `dates.ts`, `daily-verse.ts`, `share-card.ts`, `social-image.tsx`, `operational-monitor.ts`, `site-url.ts`.
+Key `lib/` modules: `feeling-finder.ts` and `feeling-words.ts` (the on-device finder), `journal-lock.ts`, `year-recap.ts`, `rotation.ts`, `gentle-path.ts`, `night-sky.ts` (pure month-to-stars-and-links builder for the Journal sky), `constellation.ts` (hues, tiers, `buildConstellation`, `leanWeights`), `wheel.ts`, `dawn.ts` (one-use dawn and undo intents), `theme.ts` (pre-paint script, text size, `data-js`), `root-preferences.ts`, `translation-client.ts`, `translations.ts`, `translation-preference.ts`, `verse-passage.ts`, `storage*.ts`, `browser-storage.ts`, `streaks.ts`, `badges.ts`, `dates.ts`, `daily-verse.ts`, `share-card.ts`, `social-image.tsx`, `operational-monitor.ts`, `site-url.ts`.
 
 ## Rendering
 
@@ -49,9 +47,9 @@ Next.js 16 App Router with Cache Components. Server Components by default.
 | `/not-sure`, `/breathe`, `/craft`, `/accessibility`, `/offline` | Static; the finder, breathing guide and offline reader run on the device |
 | `/share` | WEB-only `ImageResponse`, strict inputs, cached by canonical reference |
 
-Daily rotation: each feeling has 8 curated references. `lib/rotation.ts` shows a window of 4 that shifts by one per server (UTC) day; `?more` shows the other 4. Only 4 passages render per view, so NLT use per view is unchanged. `VERSELIGHT_TODAY` pins the day for Playwright only.
+Daily rotation: each feeling has 8 curated references. `lib/rotation.ts` shows a window of 4 that shifts by one per server (UTC) day; `?more` shows the other 4. Only 4 passages render per view. `VERSELIGHT_TODAY` pins the day for Playwright only.
 
-Results and Compare set `instant = false` and render without a Suspense boundary, so their passages arrive in the first HTML and read without JavaScript (NLT still comes only from the server provider, never cached).
+Results and Compare set `instant = false` and render without a Suspense boundary, so their passages arrive in the first HTML and read without JavaScript.
 
 ## Constellation wheel
 
@@ -63,11 +61,10 @@ Results and Compare set `instant = false` and render without a Suspense boundary
 
 ## Translations
 
-- `lib/translations.ts`: active NLT, KJV, WEB, ASV, BSB; NIV is disabled Coming soon. A new provider needs metadata, validation, dispatch, attribution, fallback, tests and licensed access.
-- Cookie `translation`: one year, path `/`, SameSite=Lax, Secure on HTTPS. Missing or unknown resolves to NLT.
+- `lib/translations.ts`: active BSB (default), KJV, WEB, ASV; NIV is disabled Coming soon. A new provider needs metadata, validation, dispatch, attribution, fallback, tests and licensed access.
+- Cookie `translation`: one year, path `/`, SameSite=Lax, Secure on HTTPS. Missing, unknown or the retired `nlt` resolves to BSB.
 - Compare accepts a known reference and two to four deduplicated translations.
-- NLT: `cache: "no-store"`, 8 s timeout, no redirects, body capped at 200,000 bytes, parse5 checks reference and verse range and strips notes. Remote HTML is never injected. Per-instance guard: 20 attempts per minute, 5,000 per day (500 for `TEST`), Retry-After honored with a 60 s minimum, 401/403 pause for a day. Counters are not shared across instances (owner accepted, 2026-10-15).
-- No NLT text in storage, backups, images, files or framework caches.
+- NLT was retired on 2026-12-24 ([ADR 0002](decisions/0002-nlt-with-web-fallback.md)). `retireNlt` in `lib/storage-migrations.ts` rewrites `nlt` to `bsb` in stored data and backups on read, merging a verse saved in both without losing its collections. The schema stays on 2. Compare links naming `nlt` open in BSB.
 
 ## Storage
 
@@ -125,4 +122,4 @@ Pure functions in `lib/streaks.ts` and `lib/badges.ts`, tested in `scripts/test-
 
 ## Monitoring
 
-Server logs emit only `[verselight] nlt_fallback` and `[verselight] server_error`, at most once per code per minute per instance, with no payloads. No client error upload, analytics or tracking.
+Server logs emit only `[verselight] server_error`, at most once per minute per instance, with no payloads. No client error upload, analytics or tracking.

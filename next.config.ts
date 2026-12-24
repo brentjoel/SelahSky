@@ -35,7 +35,6 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
-  experimental: { serverComponentsHmrCache: false },
   turbopack: {
     rules: {
       "*.css": {
