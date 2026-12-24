@@ -1,6 +1,7 @@
-import { foldLegacy, migrateVersioned, type LegacyKey, type LegacyValues } from "./storage-migrations";
+import { foldLegacy, upgradeStored, type LegacyKey, type LegacyValues } from "./storage-migrations";
 import { clockIsBehind, deriveStreak, localClock, recordActivity, type LocalClock } from "./streaks";
 import { awardBadges } from "./badges";
+import { defaultTranslation } from "./translations";
 import { hasSecret, newLockKey, seal, secretOf, unlock, withSecret, withoutSecret, type LockKey } from "./journal-lock";
 import { checkSize, emptyData, parseJson, requireValid, SCHEMA_VERSION, validateBackup, validateEnvelope, validatePersonalData, type Backup, type CheckInAnswer, type Intensity, type PersonalData, type Preferences, type SavedVerse, type StorageEnvelope } from "./storage-schema";
 
@@ -12,7 +13,7 @@ export interface StoragePort {
 export type StorageMode = "persistent" | "memory" | "blocked" | "conflict";
 export interface StorageSnapshot { ready: boolean; mode: StorageMode; envelope: StorageEnvelope; message?: string; clockNotice?: boolean }
 export type StorageResult = { ok: true } | { ok: false; error: string };
-const defaults: Preferences = { theme: "dark", preferredTranslation: "nlt" };
+const defaults: Preferences = { theme: "dark", preferredTranslation: defaultTranslation };
 function envelope(data: PersonalData, revision = 0): StorageEnvelope {
   return { schemaVersion: SCHEMA_VERSION, revision, updatedAt: new Date().toISOString(), data };
 }
@@ -22,7 +23,7 @@ function freeze<T>(value: T): T {
   return value;
 }
 function message(error: unknown) { return error instanceof Error ? error.message : "Something could not be saved. Please try again."; }
-export function readBackup(text: string): Backup { return validateBackup(migrateVersioned(parseJson(text))); }
+export function readBackup(text: string): Backup { return validateBackup(upgradeStored(parseJson(text))); }
 function serializeBackup(data: PersonalData) {
   const backup: Backup = { format: "verselight-backup", schemaVersion: SCHEMA_VERSION, exportedAt: new Date().toISOString(), data };
   const text = JSON.stringify(backup, null, 2); checkSize(text); return text;
@@ -66,7 +67,7 @@ export class PersonalStore {
     }
     this.raw = raw;
     try {
-      const saved = raw === null ? envelope(emptyData(defaults)) : validateEnvelope(migrateVersioned(parseJson(raw)));
+      const saved = raw === null ? envelope(emptyData(defaults)) : validateEnvelope(upgradeStored(parseJson(raw)));
       const data = validatePersonalData({ ...saved.data, preferences: { ...saved.data.preferences, ...preferences } });
       const clock = this.clock();
       const clockNotice = clockIsBehind(data.streakState, clock);

@@ -1,5 +1,5 @@
 /* Selah Sky offline reading. Caches the app shell and public-domain pages only.
- * Never caches Results (/emotions/<feeling>/<sub>), Compare or Share, which can carry NLT text.
+ * Never caches Results (/emotions/<feeling>/<sub>), Compare or Share, which depend on the visitor's choices.
  * No notifications, no push, no analytics. */
 "use strict";
 

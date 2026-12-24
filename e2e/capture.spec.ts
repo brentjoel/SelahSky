@@ -3,7 +3,7 @@ import { copyFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 
 // README media. Run by hand: npx playwright test e2e/capture.spec.ts --project=desktop --grep @capture
-// WEB only (fixtures set the cookie), so no NLT text is ever captured.
+// WEB only (fixtures set the cookie), a public-domain text.
 const out = join(process.cwd(), "docs");
 test.describe.configure({ mode: "serial" });
 test.use({ launchOptions: { args: ["--use-angle=d3d11", "--enable-gpu", "--ignore-gpu-blocklist"] }, reducedMotion: "no-preference", colorScheme: "dark" });
