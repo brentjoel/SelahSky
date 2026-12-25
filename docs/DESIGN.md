@@ -100,7 +100,7 @@ One night-sky language: light arrives quickly and settles slowly; nothing bounce
 - [ ] Dialogs and the settings sheet trap focus, close with Escape and return focus.
 - [ ] Loading, empty, error, conflict and no-WebGL states designed and reachable.
 - [ ] Lighthouse 90+ in all four categories on Home and Results (enforced in CI).
-- [ ] No new runtime dependencies, analytics, NLT text in images, or production deploy without approval.
+- [ ] No new runtime dependencies, analytics, or production deploy without approval.
 - [ ] Every new motion has a reduced-motion path, animates only transform and opacity, and never hides or delays Scripture.
 
 Warm, plain copy. No em dashes in app text.

@@ -123,9 +123,8 @@
 .reading-verse { display: grid; gap: var(--space-3); padding-block: var(--space-2) 0; }
 .verse-heading-row { display: flex; align-items: baseline; gap: var(--space-2); }
 .verse-reference { font-size: var(--text-footnote); font-weight: var(--weight-strong); letter-spacing: 0.1em; text-transform: uppercase; color: var(--spark); }
-.passage-credit, .passage-note { font-size: var(--text-footnote); line-height: 1.6; color: var(--ink-3); }
+.passage-credit { font-size: var(--text-footnote); line-height: 1.6; color: var(--ink-3); }
 .passage-credit a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
-.passage-note { color: var(--ink-2); }
 .verse-pagination { display: flex; align-items: center; gap: var(--space-2); }
 .verse-dots { display: flex; }
 .verse-dots button { display: grid; place-items: center; width: 32px; height: 44px; }
@@ -165,7 +164,7 @@
 /* Verse arrival: the passage is readable at once; what surrounds it settles in after, in reading order.
    Only on arrival: once the reader moves between verses the carousel marks itself and this stops. */
 @media (prefers-reduced-motion: no-preference) {
-  .verse-list:not([data-moved]) .reading-verse > :is(.passage-credit, .passage-note, .verse-pagination, .verse-actions, .reflect-section) { animation: arrive var(--motion-slow) var(--ease-out) backwards; animation-delay: calc(160ms + var(--stagger) * var(--order, 0)); }
+  .verse-list:not([data-moved]) .reading-verse > :is(.passage-credit, .verse-pagination, .verse-actions, .reflect-section) { animation: arrive var(--motion-slow) var(--ease-out) backwards; animation-delay: calc(160ms + var(--stagger) * var(--order, 0)); }
   .verse-list:not([data-moved]) .reading-verse > .verse-pagination { --order: 1; }
   .verse-list:not([data-moved]) .reading-verse > .verse-actions { --order: 2; }
   .verse-list:not([data-moved]) .reading-verse > .reflect-section { --order: 3; }

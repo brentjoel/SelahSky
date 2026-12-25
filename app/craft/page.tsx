@@ -3,7 +3,7 @@ import { SiteShell } from "@/components/site-shell";
 import { siteUrl } from "@/lib/site-url";
 
 const title = "How it's built | Selah Sky";
-const description = "The engineering behind Selah Sky: local-first data, a WebGL wheel with quality tiers, licensed Scripture handled server-side, and the checks that keep it fast.";
+const description = "The engineering behind Selah Sky: local-first data, a WebGL wheel with quality tiers, public-domain Scripture served from local files, and the checks that keep it fast.";
 
 export const metadata = {
   title,
@@ -24,7 +24,7 @@ export default function CraftPage() {
     <div className="results-wrap license-copy">
       <Link href="/" className="back-link" transitionTypes={["nav-back"]}>&#8592; Home</Link>
       <h1>How it&apos;s built</h1>
-      <p>Selah Sky is a small app with a few hard rules: your notes never leave your browser, licensed Scripture is never stored, and the page stays fast on a modest phone. This is how those rules shaped the code.</p>
+      <p>Selah Sky is a small app with a few hard rules: your notes never leave your browser, Scripture is never altered or invented, and the page stays fast on a modest phone. This is how those rules shaped the code.</p>
 
       <section aria-labelledby="numbers">
         <h2 id="numbers">Real numbers</h2>
@@ -39,7 +39,7 @@ export default function CraftPage() {
         <figure className="craft-diagram" tabIndex={0} aria-label="Architecture diagram, scrollable">
           <svg viewBox="0 0 640 250" role="img" aria-labelledby="craft-diagram-title craft-diagram-desc">
             <title id="craft-diagram-title">Architecture diagram</title>
-            <desc id="craft-diagram-desc">The browser holds personal records in local storage and sends nothing personal. A Next.js server reads public-domain files directly and asks the Tyndale API for NLT, falling back to WEB if that fails.</desc>
+            <desc id="craft-diagram-desc">The browser holds personal records in local storage and sends nothing personal. A Next.js server reads every translation from local public-domain files, with no outside Bible service.</desc>
             <g fill="none" stroke="currentColor" strokeWidth="1.5">
               <rect x="16" y="20" width="250" height="210" rx="14" />
               <rect x="380" y="20" width="244" height="210" rx="14" />
@@ -53,9 +53,9 @@ export default function CraftPage() {
               <text x="34" y="170" opacity=".75">Nothing personal is sent</text>
               <text x="398" y="48" fontWeight="600">Server (Next.js)</text>
               <text x="398" y="82">Curated references</text>
-              <text x="398" y="108">KJV, WEB, ASV, BSB files</text>
-              <text x="398" y="134">NLT via Tyndale, key stays here</text>
-              <text x="398" y="170">Any failure: WEB, clearly labeled</text>
+              <text x="398" y="108">BSB, KJV, WEB, ASV files</text>
+              <text x="398" y="134">No outside Bible service</text>
+              <text x="398" y="170">Every verse checked at build</text>
               <text x="276" y="72" fontSize="11" opacity=".75">reference</text>
               <text x="282" y="162" fontSize="11" opacity=".75">passage</text>
             </g>
@@ -67,7 +67,7 @@ export default function CraftPage() {
         <h2 id="choices">Decisions worth naming</h2>
         <ul>
           <li><strong>Guest only.</strong> No accounts means no server copy of anyone&apos;s heart. Backups are a JSON file you keep.</li>
-          <li><strong>Licensed text stays server-side.</strong> NLT comes through the publisher&apos;s API, is never cached or put into images, and WEB is the honest fallback.</li>
+          <li><strong>Public-domain Scripture only.</strong> The default used to be NLT through its publisher&apos;s API. That API ends on January 1, 2027, so BSB took over from local files, and saved verses and old backups carried across.</li>
           <li><strong>One draw call.</strong> The wheel is a single points mesh with a custom shader. A two-second fps probe steps the quality down, and List view is always there.</li>
           <li><strong>Quiet by default.</strong> Reduced motion shows the list, no analytics or tracking, and focus, contrast and touch targets are tested.</li>
         </ul>

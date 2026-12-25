@@ -149,3 +149,78 @@ test('intensity and the check-in answer are saved on the reflection, validated a
     const copy = structuredClone(data); edit(copy.moodEntries[0]); assert.throws(() => validatePersonalData(copy));
   }
 });
+
+// NLT was retired when Tyndale closed its API. Its saved references must keep working as BSB.
+const uid = n => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
+const at = day => `2026-11-${String(day).padStart(2, '0')}T10:00:00.000Z`;
+const nltData = base => ({ ...base, preferences: { theme: 'light', preferredTranslation: 'nlt' },
+  savedVerses: [
+    { id: uid(1), reference: 'Psalm 46:1', translationId: 'nlt', createdAt: at(1) },
+    { id: uid(2), reference: 'Philippians 4:6-7', translationId: 'nlt', emotionId: 'anxious', specificEmotionId: 'worried-about-the-future', createdAt: at(2) },
+    { id: uid(3), reference: 'Philippians 4:6-7', translationId: 'bsb', createdAt: at(3) },
+    { id: uid(4), reference: 'Philippians 4:6-7', translationId: 'kjv', createdAt: at(4) },
+  ],
+  collections: [
+    { id: uid(5), name: 'Only the NLT copy', savedVerseIds: [uid(1), uid(2)], createdAt: at(5), updatedAt: at(5) },
+    { id: uid(6), name: 'Both copies', savedVerseIds: [uid(3), uid(2), uid(4)], createdAt: at(5), updatedAt: at(5) },
+  ],
+});
+const nltRecords = [['version 1', 1, v1Data], ['version 2', 2, () => emptyData(prefs)]];
+function checkRetired(data) {
+  assert.equal(data.preferences.preferredTranslation, 'bsb');
+  assert.equal(data.preferences.theme, 'light');
+  assert.deepEqual(data.savedVerses, [
+    { id: uid(1), reference: 'Psalm 46:1', translationId: 'bsb', createdAt: at(1) },
+    { id: uid(3), reference: 'Philippians 4:6-7', translationId: 'bsb', emotionId: 'anxious', specificEmotionId: 'worried-about-the-future', createdAt: at(2) },
+    { id: uid(4), reference: 'Philippians 4:6-7', translationId: 'kjv', createdAt: at(4) },
+  ]);
+  assert.deepEqual(data.collections.map(c => c.savedVerseIds), [[uid(1), uid(3)], [uid(3), uid(4)]]);
+}
+
+test('old backups marked NLT import as BSB with every reference, feeling and collection kept', async () => {
+  for (const [name, schemaVersion, base] of nltRecords) {
+    const backup = readBackup(JSON.stringify({ format: 'verselight-backup', schemaVersion, exportedAt: at(20), data: nltData(base()) }));
+    checkRetired(backup.data);
+    const store = new PersonalStore(port(null), () => {}, clock);
+    store.initialize();
+    assert.equal((await store.importBackup(backup, store.getSnapshot().envelope)).ok, true, name);
+    checkRetired(store.getSnapshot().envelope.data);
+    checkRetired(readBackup(store.exportBackup()).data);
+  }
+});
+
+test('stored data marked NLT opens as BSB, stays untouched until a save, and then saves as BSB', async () => {
+  for (const [name, schemaVersion, base] of nltRecords) {
+    const raw = JSON.stringify({ schemaVersion, revision: 1, updatedAt: at(20), data: nltData(base()) });
+    const p = port(raw);
+    const store = new PersonalStore(p, () => {}, clock);
+    store.initialize();
+    assert.equal(store.getSnapshot().mode, 'persistent', name);
+    checkRetired(store.getSnapshot().envelope.data);
+    assert.equal(p.raw, raw);
+    assert.equal((await store.save({ reference: 'Psalm 46:1', translationId: 'bsb' })).ok, true);
+    assert.equal(store.getSnapshot().mode, 'persistent');
+    checkRetired(JSON.parse(p.raw).data);
+  }
+});
+
+test('retiring NLT does not hide broken records', () => {
+  const wrap = data => JSON.stringify({ format: 'verselight-backup', schemaVersion: 2, exportedAt: at(20), data });
+  const breaks = [
+    data => { data.savedVerses.push({ ...data.savedVerses[0], id: uid(9) }); },
+    data => { data.savedVerses[0].translationId = 'niv'; },
+    data => { data.savedVerses[0] = null; },
+    data => { data.savedVerses = 'nope'; },
+    data => { data.collections[0].savedVerseIds.push(uid(99)); },
+    data => { data.collections = [null]; },
+  ];
+  for (const edit of breaks) { const data = nltData(emptyData(prefs)); edit(data); assert.throws(() => readBackup(wrap(data))); }
+  for (const text of ['null', '[]', '{"schemaVersion":2}', '{"schemaVersion":2,"data":null}']) assert.throws(() => readBackup(text));
+});
+
+test('missing, unknown and NLT cookies all resolve to BSB; the other choices are kept', async () => {
+  const { resolveTranslation, translations } = await import('../lib/translations.ts');
+  for (const value of [undefined, '', 'nlt', 'niv', 'not-active']) assert.equal(resolveTranslation(value), 'bsb');
+  assert.deepEqual(translations.map(item => item.id), ['bsb', 'kjv', 'web', 'asv']);
+  for (const { id } of translations) assert.equal(resolveTranslation(id), id);
+});

@@ -2,7 +2,7 @@ import { test as base, expect, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-// Every test reads public-domain WEB only, so no NLT text can reach screenshots or the repo.
+// Tests read WEB unless they choose otherwise, so screenshots do not depend on the default translation.
 export const test = base.extend({
   context: async ({ context, baseURL }, provide) => {
     await context.addCookies([{ name: "translation", value: "web", url: baseURL! }]);

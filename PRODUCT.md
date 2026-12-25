@@ -20,8 +20,8 @@ Mobile-first web app on Vercel (https://selah-sky.vercel.app). Visits are short 
 
 ## Capabilities and Constraints
 - Routes: Home (wheel and simple picker, daily WEB verse), feeling lists, results (carousel, dawn reveal, Save, Compare, Share, Reflect), Compare, My Verses, Journal, About and privacy, Licenses, 404.
-- Translations: NLT default via the official server-only Tyndale API with WEB as the labeled fallback; KJV, WEB, ASV, BSB static public domain; NIV disabled as Coming soon. Never invent or alter Scripture text; attribution stays visible under every quotation.
-- No NLT text in storage, images or caches. Share cards and the daily verse use WEB only.
+- Translations: BSB default, plus KJV, WEB and ASV, all static public-domain files (KJV has special UK rights); NIV disabled as Coming soon. Never invent or alter Scripture text; attribution stays visible under every quotation.
+- Share cards and the daily verse use WEB only.
 - Strictly noncommercial: no ads, payments, donations or paid features. No analytics or tracking. The translation cookie is the only preference sent to the server.
 - Out of scope: notifications, memorize mode, audio. AI is planned only as Project 3: an on-device feeling finder that suggests feelings and curated verses and never writes Scripture.
 - Project 2 (planned): night sky journal, Breathe, focus reading mode, sky share card, prayer list, time-of-day sky, saved intensity. It absorbs the old optional Steps 10 and 11.

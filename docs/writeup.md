@@ -14,9 +14,9 @@ Journal notes are some of the most private text a person writes, so the safest c
 
 The cost is honest: no sync, and clearing browser data erases records. The app says so plainly instead of hiding it.
 
-## Rule 2: licensed text is handled like a loan
+## Rule 2: Scripture is never invented or altered
 
-The default translation, NLT, is licensed. It is fetched on the server through the publisher's API with a secret key, shown, and never stored. It is not cached, not written to backups, not put in share cards and not committed. If the API fails or a quota guard trips, the reader sees the public-domain World English Bible with a clear note. Share cards, tests and screenshots use WEB only, so licensed text cannot leak into an image by accident.
+Every verse comes from a real public-domain translation, served from local files with its source named beneath it. A build check fails if any curated reference is missing in any translation. The default was once NLT, a licensed text fetched through its publisher's API and never stored. When the publisher announced that API would end on January 1, 2027, the Berean Standard Bible took its place, and saved verses and old backups carried across.
 
 ## Rule 3: stay fast on a modest phone
 

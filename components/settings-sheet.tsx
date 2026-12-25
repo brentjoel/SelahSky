@@ -8,7 +8,7 @@ import { getPersonalStore, usePersonalStorage } from "@/lib/browser-storage";
 import { applyThemeChoice, resolveTextSize, resolveTheme, storedBaseTheme, type TextSize, type ThemeChoice } from "@/lib/theme";
 import { crossfadeTheme, writeTextSize, writeTheme } from "@/lib/root-preferences";
 import { readTranslationCookie, setTranslationCookie } from "@/lib/translation-client";
-import { translations, type TranslationId } from "@/lib/translations";
+import { defaultTranslation, translations, type TranslationId } from "@/lib/translations";
 
 const themes: { id: ThemeChoice; label: string }[] = [{ id: "dark", label: "Night" }, { id: "light", label: "Daylight" }, { id: "bedtime", label: "Bedtime" }, { id: "system", label: "System" }];
 const sizes: { id: TextSize; label: string }[] = [{ id: "default", label: "Default" }, { id: "large", label: "Large" }, { id: "larger", label: "Larger" }];
@@ -17,7 +17,7 @@ export function SettingsSheet() {
   const dialog = useRef<HTMLDialogElement>(null);
   const router = useRouter();
   const storage = usePersonalStorage();
-  const [translation, setTranslation] = useState<TranslationId>("nlt");
+  const [translation, setTranslation] = useState<TranslationId>(defaultTranslation);
   const [theme, setTheme] = useState<ThemeChoice>("system");
   const [size, setSize] = useState<TextSize>("default");
 
@@ -59,7 +59,7 @@ export function SettingsSheet() {
           {translations.map(item => <button key={item.id} type="button" className="chip" aria-pressed={translation === item.id} title={item.fullName} onClick={() => chooseTranslation(item.id)}>{item.shortName}</button>)}
           <button type="button" className="chip" disabled aria-disabled="true">NIV · Coming soon</button>
         </div>
-        <p className="caption" style={{ marginTop: 12 }}>Verses use this translation where it is available. WEB is shown, with a note, when NLT cannot load.</p>
+        <p className="caption" style={{ marginTop: 12 }}>The verses for each feeling use this translation. The daily verse and share cards use WEB.</p>
       </section>
       <section className="sheet-group" aria-labelledby="settings-theme">
         <h3 id="settings-theme">Theme</h3>

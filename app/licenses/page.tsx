@@ -9,7 +9,7 @@ export default function LicensesPage() {
     <div className="results-wrap license-copy">
       <Link href="/" className="back-link" transitionTypes={["nav-back"]}>&#8592; Home</Link>
       <h1>Scripture sources</h1>
-      <p>Selah Sky is a strictly noncommercial personal and portfolio project, with no ads, subscriptions, donations, or paid features. NLT is the default translation. NLT is requested from the official Tyndale API; public-domain translations use local files. Selah Sky preserves the source wording and punctuation.</p>
+      <p>Selah Sky is a strictly noncommercial personal and portfolio project, with no ads, subscriptions, donations, or paid features. The Berean Standard Bible (BSB) is the default translation. Every translation is read from local files. Selah Sky preserves the source wording and punctuation.</p>
       <TranslationCredits />
     </div>
   </SiteShell>;

@@ -47,12 +47,12 @@ Each release ends with `/impeccable audit` on the UI it changed, plus one wherev
 ## Privacy
 - Never send user data to any server. The translation preference cookie is the sole documented preference exception; never put personal records in cookies, URLs, requests, or logs.
 - Never add analytics or tracking without asking.
-- Out of scope: notifications or PWA reminders, memorize mode and audio. AI belongs only to Project 3 (on-device feeling finder, owner decision 2026-11-20); it may suggest feelings and curated verses but never generate Scripture, and NLT text is never used for training.
+- Out of scope: notifications or PWA reminders, memorize mode and audio. AI belongs only to Project 3 (on-device feeling finder, owner decision 2026-11-20); it may suggest feelings and curated verses but never generate Scripture.
 
 ## Translation licensing
 - Strictly noncommercial: no ads, payments, subscriptions, donations, or paid features. Do not introduce any of these without re-checking translation licenses.
-- NLT default via official Tyndale API, server-side `NLT_API_KEY` only. Never log credentials or persist NLT verse text in browser storage, backups, files, framework caches, or the repository. Preserve wording and attribution; never invent Bible text.
-- KJV, WEB, ASV, BSB use static public-domain files; KJV has special UK rights. WEB is the labeled fallback. Keep providers extensible and the existing disabled NIV Coming soon option pending licensed access. Never scrape or copy NIV text.
+- BSB is the default (owner decision 2026-12-24, because Tyndale's NLT API ends January 1, 2027). Preserve wording and attribution; never invent Bible text.
+- BSB, KJV, WEB, ASV use static public-domain files; KJV has special UK rights. The daily verse and share cards use WEB. Stored or linked `nlt` ids must keep opening as BSB (`retireNlt`). Keep providers extensible and the existing disabled NIV Coming soon option pending licensed access. Never scrape or copy NIV text.
 - Re-check publisher terms in `docs/TRANSLATION-LICENSES.md` before changing usage, caching, display, or sharing.
 
 <!-- BEGIN:nextjs-agent-rules -->

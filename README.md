@@ -14,7 +14,7 @@ Built with Next.js 16, React 19, strict TypeScript, Tailwind CSS 4, Three.js and
 
 - **Constellation wheel:** thousands of WebGL particles form eight emotion clouds. Drag, scroll, use arrow keys or tap a chip; the center opens an inner ring of feelings in that emotion's color. A server-rendered List view covers no-JavaScript, no-WebGL, reduced-motion and slow devices.
 - **Verse first:** the passage, its attribution and the pager fit the first phone screen, with a small particle dawn in the emotion's hue. Tap to finish the reveal.
-- **Five translations:** NLT, KJV, WEB, ASV and BSB, with live side-by-side comparison.
+- **Four translations:** BSB, KJV, WEB and ASV, with live side-by-side comparison.
 - **Private by design:** saved verses, collections and a mood journal live in your browser, with local JSON backups and a one-tap Undo.
 - **Companion:** an anchor verse, letters to your future self, seven-day paths, a prayer list, an optional journal passcode, a Year in light recap, a breathing guide and an on-device feeling finder.
 - **Night, Daylight and Bedtime** themes, adjustable text size, offline reading of public-domain text, and WEB share cards through your phone's share sheet.
@@ -39,7 +39,7 @@ Built with Next.js 16, React 19, strict TypeScript, Tailwind CSS 4, Three.js and
 
 Everyone is a guest. Saved references, collections, journal notes and progress stay in the visitor's browser with unencrypted local JSON backups. There are no accounts, analytics or tracking. The translation preference cookie is the sole documented preference exception; hosting requests expose public page URLs and network metadata.
 
-Strictly noncommercial, with no ads, payments, subscriptions, donations or paid features. NLT uses the official server-side Tyndale API with attribution and labeled WEB fallback, without persistent NLT text or NLT artwork. KJV, WEB, ASV and BSB use static public-domain sources, subject to KJV's special UK rights. NIV remains disabled pending licensed access.
+Strictly noncommercial, with no ads, payments, subscriptions, donations or paid features. BSB is the default. BSB, KJV, WEB and ASV use static public-domain sources, subject to KJV's special UK rights. NIV remains disabled pending licensed access.
 
 See [translation terms](docs/TRANSLATION-LICENSES.md) and the [security audit](docs/SECURITY.md) for evidence and limitations.
 
@@ -56,10 +56,10 @@ npm run check
 npm run e2e
 ```
 
-Open http://localhost:3000. On PowerShell, use `npm.cmd` and `npx.cmd` if script launchers are blocked. Keep `NLT_API_KEY` server-only. Set `NEXT_PUBLIC_SITE_URL` to `https://selah-sky.vercel.app` as a stable HTTPS origin, then rebuild; do not hardcode the domain in application code. Never commit `.env.local`.
+Open http://localhost:3000. On PowerShell, use `npm.cmd` and `npx.cmd` if script launchers are blocked. Set `NEXT_PUBLIC_SITE_URL` to `https://selah-sky.vercel.app` as a stable HTTPS origin, then rebuild; do not hardcode the domain in application code. Never commit `.env.local`.
 
 ## Project documentation
 
-- [Operations](docs/OPERATIONS.md): setup, checks, backups, NLT resilience, monitoring, Vercel verification and delivery workflow.
+- [Operations](docs/OPERATIONS.md): setup, checks, backups, monitoring, Vercel verification and delivery workflow.
 - [Product](PRODUCT.md), [architecture](docs/ARCHITECTURE.md) and [design](docs/DESIGN.md).
 - [Progress](docs/PROGRESS.md): current state and roadmap.

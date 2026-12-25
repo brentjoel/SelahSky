@@ -25,7 +25,7 @@ import { passageTokens } from "@/lib/dawn";
 import { dayNumber, serverToday, todaysReferences } from "@/lib/rotation";
 
 // Blocking on purpose: the passages arrive in the first HTML, so Results reads without JavaScript.
-// The data is a local WEB file or one NLT request, so the wait is short.
+// The text comes from local files, so the wait is short.
 export const instant = false;
 
 export async function generateMetadata({ params }: { params: Promise<{ emotion: string; sub: string }> }) {
@@ -53,7 +53,7 @@ async function ResultsContent({ emotion, specific, searchParams }: { emotion: Em
   await connection();
   // Four passages a day from the feeling's eight, shifting by one daily; "more" shows the other four.
   const references = todaysReferences(specific.references, dayNumber(serverToday()), more);
-  const passages = await Promise.all(references.map(reference => getVersePassage(reference, translation)));
+  const passages = references.map(reference => getVersePassage(reference, translation));
   const returnTo = `/emotions/${emotion.id}/${specific.id}`;
 
   return (

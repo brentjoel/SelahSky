@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile, rename } from "node:fs/promises";
 import { setTimeout as delay } from "node:timers/promises";
+import { withoutPsalmTitle } from "./psalm-titles.mjs";
 
 const root = new URL("../", import.meta.url);
 const emotions = JSON.parse(await readFile(new URL("data/emotions.json", root), "utf8"));
@@ -61,7 +62,7 @@ try {
           const key = `${book} ${chapter}:${verse}`;
           const text = bsb.get(key);
           if (!text) throw new Error(`BSB source is missing ${key}`);
-          texts.push(text);
+          texts.push(withoutPsalmTitle(key, text));
         }
       } else {
         const payload = JSON.parse(await download(`https://bible-api.com/${encodeURIComponent(reference)}?translation=${id}`));

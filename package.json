@@ -18,7 +18,6 @@
     "lint": "eslint",
     "validate:data": "node scripts/validate-data.mjs",
     "fetch:verses": "node scripts/fetch-verses.mjs",
-    "test:bible-api": "node --test scripts/test-bible-api.mjs",
     "test:storage": "node --test scripts/test-storage.mjs",
     "test:progress": "node --test scripts/test-progress.mjs",
     "test:daily-share": "node --test scripts/test-daily-share.mjs",
@@ -29,7 +28,6 @@
   "dependencies": {
     "lucide-react": "^1.85.0",
     "next": "16.4.6",
-    "parse5": "^8.0.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "three": "^0.187.0",

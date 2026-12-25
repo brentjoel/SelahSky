@@ -10,7 +10,7 @@ The first version is a lexical scorer (`lib/feeling-words.ts`), not a neural mod
 ## Why
 - Typed feelings are private; sending them to a model API would break [0001](0001-guest-only.md) and [0003](0003-local-first-storage.md).
 - Generated Scripture would be invented text. Every verse shown must come from a real translation.
-- NLT text is never used for training, and NIV's license rules out AI use, so the curated references drive suggestions, not licensed text. The lexicon contains no Bible text at all.
+- NIV's license rules out AI use, so the curated references drive suggestions, not licensed text. The lexicon contains no Bible text at all.
 - A small embedding model (around 20 to 30 MB plus a WebAssembly runtime) would add a large download and a dependency for eight feelings. The scorer is tiny, explainable, unit-tested for every feeling and specific, and needs no dependency.
 
 ## Consequences

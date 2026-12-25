@@ -2,21 +2,15 @@
 
 Strictly noncommercial: no ads, subscriptions, donations or paid features. Re-check publisher terms here before changing usage, caching, display, sharing or commercial status. Licensing evidence with quotes is in [SECURITY.md](SECURITY.md#licensing-evidence).
 
-## NLT
+## NLT (retired)
 
-Sources: [API terms](https://api.nlt.to/), [API docs](https://api.nlt.to/Documentation), [Tyndale permissions](https://www.tyndale.com/permissions).
-
-- Registered key: at most 500 verses per request and 5,000 requests per day, noncommercial. Your issued license may differ; check it in the Tyndale account.
-- No published cache TTL or storage allowance, so Selah Sky never persists NLT text: not in browser storage, backups, images, files, framework caches or the repo. Requests are server-only and `no-store`.
-- Mark each quotation (NLT) and show the mixed-translation notice from `data/translation-notices.json` under every NLT passage and at `/licenses#nlt`.
-- No NLT in generated or downloadable images: Tyndale artwork use needs a permissions request, and API access is not treated as that permission.
-- The API returns HTML; only verses matching the requested reference and range are parsed. Remote HTML is never injected.
+Tyndale's [NLT API](https://api.nlt.to/) ends on January 1, 2027, so NLT was removed on 2026-12-24 and BSB became the default. The app ships, requests and stores no NLT text. Old `nlt` cookies, links, saves and backups open as BSB. Bringing NLT back would need a new license from [Tyndale](https://www.tyndale.com/permissions).
 
 ## Public domain
 
 - [WEB](https://ebible.org/engwebp/copyright.htm): public domain; the trademark identifies unchanged text. Cards preserve wording and credit WEB, eBible.org and public domain.
 - [ASV 1901](https://ebible.org/asv/copyright.htm): public domain.
-- [BSB](https://berean.bible/licensing.htm): dedicated to the public domain on April 30, 2023.
+- [BSB](https://berean.bible/licensing.htm): dedicated to the public domain on April 30, 2023. The default for reading. Psalm titles, which the BSB source runs into verse 1, are left out as in the other three files (`scripts/psalm-titles.mjs`); the verse words are unchanged.
 - [KJV](https://ebible.org/eng-kjv/copyright.htm): UK letters-patent restrictions; disclosed at `/licenses`, never claimed as worldwide public domain.
 - KJV, WEB and ASV came from bible-api.com; BSB from BereanBible.com. They live in `data/verses/`. `npm run fetch:verses` is only for deliberate updates.
 
@@ -34,12 +28,5 @@ The on-device feeling finder (`lib/feeling-words.ts`) scores a visitor's words a
 ## NIV
 
 [Biblica permissions](https://www.biblica.com/permissions/) offer a noncommercial license through [API.Bible](https://api.bible/) or [YouVersion Platform](https://platform.youversion.com/) for apps **without AI/ML features**. Project 3 (the on-device feeling finder on `/not-sure`, built in Phase E) is an AI-style feature, so this condition rules NIV out while it exists; re-check before pursuing NIV. NIV stays disabled as Coming soon. Never scrape or copy NIV text.
-
-## Setup
-
-1. Request an [NLT key](https://api.nlt.to/Account/Register) and review its terms.
-2. Put `NLT_API_KEY` in `.env.local` and in Vercel secrets. Never use a `NEXT_PUBLIC_` name. `NLT_API_KEY=TEST` selects the anonymous tier for local testing only.
-3. Restart the dev server after changing it.
-4. Missing key, timeout, network error, 429, server error or malformed response falls back to local WEB with a WEB tag and a note.
 
 Last full recheck of all sources: 2026-10-17.

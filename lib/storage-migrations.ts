@@ -3,6 +3,7 @@ import { LETTERS_KEY, MAX_LETTERS, parseLetters } from "./letters";
 import { PATH_KEY, parsePath } from "./gentle-path";
 import { MAX_MARKS, SPOKE_KEY, parseMarks } from "./spoke";
 import { KNOWN_REFERENCES, knownFeeling, object, requireValid, SCHEMA_VERSION, type PersonalData } from "./storage-schema";
+import { defaultTranslation, RETIRED_TRANSLATION } from "./translations";
 
 export type Migration = (input: Record<string, unknown>) => Record<string, unknown>;
 /** 1 to 2: adds the companion records with empty values. Existing records are copied untouched. */
@@ -26,6 +27,44 @@ export function migrateVersioned(input: unknown, steps = migrations, target = SC
   }
   return value;
 }
+
+type LooseSave = Record<string, unknown>;
+const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);
+
+/**
+ * Rewrites the retired NLT id to the default translation in stored data and backups. References, dates,
+ * feelings and collections are kept. A verse saved in both becomes one save, and every collection that
+ * held either copy keeps it. Anything malformed passes through for validation to reject.
+ */
+export function retireNlt(input: unknown): unknown {
+  const value = structuredClone(input);
+  if (!isRecord(value) || !isRecord(value.data)) return value;
+  const { data } = value;
+  if (isRecord(data.preferences) && data.preferences.preferredTranslation === RETIRED_TRANSLATION) data.preferences.preferredTranslation = defaultTranslation;
+  if (!Array.isArray(data.savedVerses)) return value;
+  const saves: unknown[] = data.savedVerses;
+  const current = new Map(saves.filter(isRecord).filter(save => save.translationId === defaultTranslation).map(save => [save.reference, save]));
+  const merged = new Map<unknown, LooseSave>();
+  for (const save of saves) {
+    if (!isRecord(save) || save.translationId !== RETIRED_TRANSLATION) continue;
+    const twin = current.get(save.reference);
+    if (!twin) { save.translationId = defaultTranslation; continue; }
+    merged.set(save.id, twin);
+    if (typeof save.createdAt === "string" && typeof twin.createdAt === "string" && save.createdAt < twin.createdAt) twin.createdAt = save.createdAt;
+    if (!Object.hasOwn(twin, "emotionId") && Object.hasOwn(save, "emotionId")) { twin.emotionId = save.emotionId; twin.specificEmotionId = save.specificEmotionId; }
+  }
+  if (merged.size === 0) return value;
+  data.savedVerses = saves.filter(save => !(isRecord(save) && save.translationId === RETIRED_TRANSLATION && merged.has(save.id)));
+  if (Array.isArray(data.collections)) for (const collection of data.collections as unknown[]) {
+    if (!isRecord(collection) || !Array.isArray(collection.savedVerseIds)) continue;
+    const members: unknown[] = collection.savedVerseIds;
+    if (members.some(id => merged.has(id))) collection.savedVerseIds = [...new Set(members.map(id => merged.get(id)?.id ?? id))];
+  }
+  return value;
+}
+
+/** Everything stored or imported passes through here before validation. */
+export function upgradeStored(input: unknown): unknown { return retireNlt(migrateVersioned(input)); }
 
 /** Before version 2 these lived in their own localStorage keys, outside backups. */
 export const LEGACY_KEYS = [ANCHOR_KEY, LETTERS_KEY, PATH_KEY, SPOKE_KEY] as const;

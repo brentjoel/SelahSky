@@ -349,3 +349,33 @@ test("the Accessibility page is reachable from the footer", async ({ page }) => 
   await page.getByRole("navigation", { name: "About and sources" }).getByRole("link", { name: "Accessibility" }).click();
   await expect(page.getByRole("heading", { name: "Accessibility", level: 1 })).toBeVisible();
 });
+
+test("BSB is the default, and NLT cookies, links and saved verses still open", async ({ page, context, baseURL }) => {
+  const tag = page.locator(".verse-list > li:not([hidden]) .translation-tag").first();
+  await context.clearCookies({ name: "translation" });
+  await page.goto("/emotions/anxious/overwhelmed");
+  await expect(tag).toHaveText("BSB");
+
+  await context.addCookies([{ name: "translation", value: "nlt", url: baseURL! }]);
+  await page.reload();
+  await expect(tag).toHaveText("BSB");
+  await expect(page.locator(".verse-list")).not.toContainText("unavailable");
+
+  await page.goto("/compare?ref=Psalm+61%3A2&translations=nlt&translations=bsb");
+  await expect(page.locator(".compare-card h2")).toHaveText(["Berean Standard Bible", "World English Bible"]);
+  await page.goto("/compare?ref=Psalm+61%3A2&translations=nlt&translations=kjv");
+  await expect(page.locator(".compare-card h2")).toHaveText(["Berean Standard Bible", "King James Version"]);
+
+  await page.evaluate(() => localStorage.setItem("verselight-data", JSON.stringify({
+    schemaVersion: 2, revision: 0, updatedAt: "2026-11-01T10:00:00.000Z",
+    data: {
+      preferences: { theme: "dark", preferredTranslation: "nlt" }, collections: [], moodEntries: [], activityDays: [], badges: [], letters: [], marks: [],
+      savedVerses: [{ id: "00000000-0000-4000-8000-000000000001", reference: "Psalm 61:2", translationId: "nlt", createdAt: "2026-11-01T10:00:00.000Z" }],
+      streakState: { currentStreak: 0, longestStreak: 0, graceDates: [] },
+    },
+  })));
+  await page.goto("/my-verses");
+  await expect(page.locator(".saved-card")).toHaveCount(1);
+  await expect(page.locator(".saved-card")).toContainText("Psalm 61:2");
+  await expect(page.locator(".saved-card .translation-tag")).toHaveText("BSB");
+});

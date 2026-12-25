@@ -27,7 +27,7 @@ async function Comparison({ searchParams }: { searchParams: Promise<Query> }) {
   const from = validResultsPath(query.from);
   const reference = typeof query.ref === "string" && hasVerseReference(query.ref) ? query.ref : undefined;
   const { ids, error } = parseCompareTranslations(query.translations ?? (query.submitted ? [] : undefined), preferred);
-  const passages = reference && !error ? await Promise.all(ids.map(id => getVersePassage(reference, id))) : [];
+  const passages = reference && !error ? ids.map(id => getVersePassage(reference, id)) : [];
   return <div className="compare-wrap">
     <Link className="back-link" transitionTypes={["nav-back"]} href={from ?? "/"}>&#8592; {from ? "Back to your verses" : "Choose a feeling"}</Link>
     <div className="results-heading"><h1 className={reference ? "compare-reference" : undefined}>{reference ?? "Compare Scripture"}</h1><p>Take a little time with the words. Notice what speaks to you.</p></div>
@@ -49,8 +49,7 @@ async function Comparison({ searchParams }: { searchParams: Promise<Query> }) {
       </form>
       <ShareCardControls reference={reference} />
       {error ? <ContentNotice>{error} <Link href={`/compare?${new URLSearchParams({ ref: reference, ...(from ? { from } : {}) })}`}>Reset comparison</Link></ContentNotice> : <section className="compare-grid" aria-label={`Translations of ${reference}`}>
-        {passages.filter((passage, index) => passages.findIndex(other => other.translationId === passage.translationId) === index).map(passage => {
-          // A fallback can show the same public-domain text twice; label what is actually shown, once.
+        {passages.map(passage => {
           const translation = translations.find(item => item.id === passage.translationId)!;
           return <article key={passage.translationId} className="verse-card compare-card">
             <h2>{translation.fullName}</h2>

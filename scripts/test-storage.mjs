@@ -10,8 +10,8 @@ registerHooks({ resolve(specifier, context, nextResolve) {
 const { PersonalStore, readBackup } = await import('../lib/storage.ts');
 const { MAX_BYTES, MAX_RECORDS, emptyData, validatePersonalData } = await import('../lib/storage-schema.ts');
 const { migrateVersioned } = await import('../lib/storage-migrations.ts');
-const preferences = { theme: 'dark', preferredTranslation: 'nlt' };
-const saveInput = { reference: 'Philippians 4:6-7', translationId: 'nlt', emotionId: 'anxious', specificEmotionId: 'worried-about-the-future' };
+const preferences = { theme: 'dark', preferredTranslation: 'bsb' };
+const saveInput = { reference: 'Philippians 4:6-7', translationId: 'bsb', emotionId: 'anxious', specificEmotionId: 'worried-about-the-future' };
 // Derive the fixture feeling from curated data rather than duplicating identifiers.
 const { default: emotions } = await import('../data/emotions.json', { with: { type: 'json' } });
 const matching = emotions.flatMap(e => e.specifics.map(s => ({ e, s }))).find(({ s }) => s.references.includes(saveInput.reference));
@@ -220,7 +220,7 @@ test('browser bridge reads only after initialization and mirrors only theme and 
     assert.equal(document.cookie, 'translation=bsb; Path=/; Max-Age=31536000; SameSite=Lax; Secure');
     assert.deepEqual(events, ['translation-change']);
     document.cookie = 'translation=not-active';
-    assert.equal(bridge.readBrowserPreferences().preferredTranslation, 'nlt');
+    assert.equal(bridge.readBrowserPreferences().preferredTranslation, 'bsb');
   } finally {
     names.forEach((name, index) => { if (descriptors[index]) Object.defineProperty(globalThis, name, descriptors[index]); else delete globalThis[name]; });
   }
